@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OYIKA — Welcome Back</title>
+
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link
+    href="https://googleapis.com"
+    rel="stylesheet"
+  />
+
+  <!-- Link to Your Design System CSS File -->
+  <link rel="stylesheet" href="Oleaf-design-style.css" />
+
+  <style>
+    /* Centered Mobile Frame for Desktop Preview */
+    body {
+      background-color: var(--color-neutral-200);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .mobile-screen {
+      width: 100%;
+      max-width: 390px;
+      min-height: 844px;
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--spacing-unit-32) var(--spacing-unit-24);
+      box-shadow: var(--shadow-md);
+      border-radius: 28px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Language Switcher Pill */
+    .lang-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: var(--spacing-unit-8);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-full);
+      background-color: var(--bg-surface);
+    }
+
+    .lang-btn {
+      padding: var(--spacing-unit-4) var(--spacing-unit-12);
+      border: none;
+      border-radius: var(--radius-full);
+      background: transparent;
+      font-family: var(--font-family-sans);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-regular);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background-color: var(--color-primary);
+      color: var(--text-on-dark);
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* Brand Logo */
+    .brand-logo {
+      display: flex;
+      justify-content: center;
+      margin: var(--spacing-unit-32) 0;
+    }
+
+    /* Heading */
+    .welcome-title {
+      text-align: center;
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-main);
+      margin-bottom: var(--spacing-unit-24);
+    }
+
+    /* Mobile Number Split Row */
+    .phone-row {
+      display: flex;
+      gap: var(--spacing-unit-12);
+    }
+
+    /* Country Code Dropdown Wrapper + Arrow */
+    .select-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 96px;
+      flex-shrink: 0;
+    }
+
+    .country-code-select {
+      width: 100%;
+      height: 44px;
+      padding: 0 var(--spacing-unit-24) 0 var(--spacing-unit-12);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      font-family: var(--font-family-sans);
+      font-size: var(--font-size-sm);
+      color: var(--text-main);
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .country-code-select:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-blue-100);
+    }
+
+    .select-arrow {
+      position: absolute;
+      right: 10px;
+      pointer-events: none;
+      color: var(--color-neutral-600);
+      display: flex;
+      align-items: center;
+    }
+
+    .input-tall {
+      height: 44px;
+      width: 100%;
+    }
+
+    /* Password Input with Eye Icon */
+    .password-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrapper .input-tall {
+      padding-right: 42px;
+    }
+
+    .eye-toggle {
+      position: absolute;
+      right: var(--spacing-unit-12);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-neutral-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spacing-unit-4);
+    }
+
+    /* Forgot Password Link */
+    .forgot-link {
+      display: inline-block;
+      margin-top: var(--spacing-unit-8);
+      font-size: var(--font-size-sm);
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Full-Width Pill Login Button */
+    .btn-login {
+      width: 100%;
+      height: 48px;
+      margin-top: var(--spacing-unit-24);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* Bottom Legal Footer */
+    .legal-footer {
+      text-align: center;
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+      padding-bottom: var(--spacing-unit-8);
+    }
+
+    .legal-footer a {
+      color: var(--text-main);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mobile-screen">
+
+    <!-- Top Section: Language Toggle, Logo & Login Form -->
+    <div>
+      <!-- 1. Language Switcher -->
+      <div class="lang-wrapper">
+        <div class="lang-toggle" role="group" aria-label="Language Selector">
+          <button type="button" class="lang-btn" onclick="setLang(this)">Indonesian</button>
+          <button type="button" class="lang-btn active" onclick="setLang(this)">English</button>
+        </div>
+      </div>
+
+      <!-- 2. OYIKA Logo -->
+      <div class="brand-logo">
+        <img src="OyikaLogo.svg" alt="OYIKA Logo" width="248" />
+      </div>
+
+      <!-- 3. Heading -->
+      <h1 class="welcome-title">Welcome Back</h1>
+
+      <!-- 4. Login Form -->
+      <form class="stack-md" onsubmit="event.preventDefault();">
+
+        <!-- Mobile Number Field -->
+        <div class="form-group">
+          <label class="label" for="mobile-input">Mobile Number</label>
+          <div class="phone-row">
+            <div class="select-wrapper">
+              <select class="country-code-select" aria-label="Country Code">
+                <option value="+62" selected>(+62)</option>
+                <option value="+65">(+65)</option>
+                <option value="+60">(+60)</option>
+                <option value="+66">(+66)</option>
+                <option value="+63">(+63)</option>
+              </select>
+              <span class="select-arrow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </div>
+<input
+  id="mobile-input"
+  class="input input-tall"
+  type="tel"
+  inputmode="numeric"
+  pattern="[0-9]*"
+  maxlength="15"
+  oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+  aria-label="Mobile Number"
+/>
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+          <label class="label" for="password-input">Password</label>
+          <div class="password-wrapper">
+            <input
+              id="password-input"
+              class="input input-tall"
+              type="password"
+            />
+            <button
+              type="button"
+              class="eye-toggle"
+              aria-label="Toggle Password Visibility"
+              onclick="togglePassword()"
+            >
+              <svg id="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+          <div>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+        </div>
+
+        <!-- Primary Login Button -->
+        <button type="submit" class="btn btn-primary btn-login">Login</button>
+
+      </form>
+    </div>
+
+    <!-- Bottom Legal Note -->
+    <footer class="legal-footer">
+      By logging in, you accept to Ungu's <a href="#">Privacy Policy</a>
+    </footer>
+
+  </div>
+
+  <script>
+    function setLang(clickedBtn) {
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      clickedBtn.classList.add('active');
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('password-input');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+  </script>
+
+</body>
+</html>

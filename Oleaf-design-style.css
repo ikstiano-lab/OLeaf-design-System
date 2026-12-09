@@ -1,0 +1,357 @@
+/*======================*/
+/* 1. PRIMITIVE TOKENS (Core Palette, Typography & Spacing) */
+/*======================*/
+:root {
+  /* Font Family */
+  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Typography Scale & Weights */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 32px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-base: 1.5;
+
+  /* Base Colours */
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Blue Scale */
+  --color-blue-25: #F0F4FD;
+  --color-blue-50: #E7EEFF;
+  --color-blue-100: #BECFF4;
+  --color-blue-200: #a4b9ec;
+  --color-blue-300: #7391d7;
+  --color-blue-400: #5174c5;
+  --color-blue-500: #3a5dae;
+  --color-blue-600: #21408a;
+  --color-blue-700: #143172;
+  --color-blue-800: #0c2357;
+  --color-blue-900: #05163f;
+
+  /* Neutral Scale */
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f9f9f9;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+
+  /* Red Scale */
+  --color-red-50: #FFf0f0;
+  --color-red-100: #FFdbdb;
+  --color-red-200: #Fab7b7;
+  --color-red-300: #Fa9999;
+  --color-red-400: #ea6767;
+  --color-red-500: #d73b3b;
+  --color-red-600: #c51e1e;
+  --color-red-700: #a91212;
+  --color-red-800: #900a0a;
+  --color-red-900: #790808;
+
+  /* Green Scale */
+  --color-green-50: #e9f9ec;
+  --color-green-100: #dbf8df;
+  --color-green-200: #b2e9bb;
+  --color-green-300: #88d495;
+  --color-green-400: #5db86c;
+  --color-green-500: #2e843c;
+  --color-green-600: #22732f;
+  --color-green-700: #155b20;
+  --color-green-800: #0e4918;
+  --color-green-900: #08350f;
+
+  /* Orange Scale */
+  --color-orange-50: #fff3dc;
+  --color-orange-100: #ffe9be;
+  --color-orange-200: #ffdfa2;
+  --color-orange-300: #ffd380;
+  --color-orange-400: #ffc454;
+  --color-orange-500: #fcb733;
+  --color-orange-600: #f2a40e;
+  --color-orange-700: #e08e03;
+  --color-orange-800: #cc8000;
+  --color-orange-900: #b16f00;
+
+  /* Spacing Scale */
+  --spacing-unit-2: 2px;
+  --spacing-unit-4: 4px;
+  --spacing-unit-8: 8px;
+  --spacing-unit-12: 12px;
+  --spacing-unit-16: 16px;
+  --spacing-unit-20: 20px;
+  --spacing-unit-24: 24px;
+  --spacing-unit-32: 32px;
+
+  /* Border Radius & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(23, 23, 23, 0.06);
+  --shadow-md: 0 4px 12px rgba(23, 23, 23, 0.08);
+}
+
+/* 2. SEMANTIC TOKENS (Role-Based Mappings) */
+:root {
+  /* Brand & Status Colours */
+  --color-primary: var(--color-blue-500);
+  --color-primary-hover: var(--color-blue-600);
+  --color-primary-subtle: var(--color-blue-50);
+
+  --color-destructive: var(--color-red-500);
+  --color-destructive-hover: var(--color-red-600);
+  --color-destructive-subtle: var(--color-red-50);
+
+  --color-success: var(--color-green-500);
+  --color-success-hover: var(--color-green-600);
+  --color-success-subtle: var(--color-green-50);
+
+  --color-warning: var(--color-orange-500);
+  --color-warning-hover: var(--color-orange-600);
+  --color-warning-subtle: var(--color-orange-50);
+
+  /* Surfaces & Borders */
+  --bg-page: var(--color-neutral-50);
+  --bg-surface: var(--color-white);
+  --border-subtle: var(--color-neutral-200);
+  --border-strong: var(--color-neutral-300);
+
+  /* Text Hierarchy */
+  --text-main: var(--color-neutral-900);
+  --text-secondary: var(--color-neutral-600);
+  --text-muted: var(--color-neutral-500);
+  --text-on-dark: var(--color-white);
+}
+
+/*======================*/
+/* 3. BASE RESET & TYPOGRAPHY */
+/*======================*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-base);
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--text-main);
+}
+
+h1 { font-size: var(--font-size-3xl); }
+h2 { font-size: var(--font-size-2xl); }
+h3 { font-size: var(--font-size-xl); }
+h4 { font-size: var(--font-size-lg); }
+
+p {
+  color: var(--text-secondary);
+}
+
+/*======================*/
+/* 4. LAYOUT UTILITIES (Matches Figma Vertical & Horizontal Auto Layout)
+/*======================*/
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--spacing-unit-32) var(--spacing-unit-16);
+}
+
+/* Vertical Stacks */
+.stack-sm, .stack-md, .stack-lg {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack-sm { gap: var(--spacing-unit-8); }
+.stack-md { gap: var(--spacing-unit-16); }
+.stack-lg { gap: var(--spacing-unit-32); }
+
+/* Horizontal Rows */
+.row-sm, .row-md, .row-lg {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.row-sm { gap: var(--spacing-unit-8); }
+.row-md { gap: var(--spacing-unit-16); }
+.row-lg { gap: var(--spacing-unit-32); }
+
+
+/*======================*/
+/* 5. ATOMIC UI COMPONENTS */
+/*======================*/
+
+/* Cards */
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-unit-24);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-unit-8);
+  padding: var(--spacing-unit-8) var(--spacing-unit-16);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-blue-200);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--text-on-dark);
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover {
+  background-color: var(--color-neutral-100);
+}
+
+.btn-destructive {
+  background-color: var(--color-destructive);
+  color: var(--text-on-dark);
+}
+.btn-destructive:hover {
+  background-color: var(--color-destructive-hover);
+}
+
+/* Form Inputs */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-unit-4);
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-main);
+}
+
+.input {
+  padding: var(--spacing-unit-8) var(--spacing-unit-12);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  color: var(--text-main);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-blue-100);
+}
+
+/* Status Alerts */
+.alert {
+  padding: var(--spacing-unit-12) var(--spacing-unit-16);
+  border-radius: var(--radius-sm);
+  border-left: 4px solid;
+  font-size: var(--font-size-sm);
+}
+
+.alert-info {
+  background-color: var(--color-primary-subtle);
+  border-color: var(--color-primary);
+  color: var(--color-blue-800);
+}
+
+.alert-success {
+  background-color: var(--color-success-subtle);
+  border-color: var(--color-success);
+  color: var(--color-green-800);
+}
+
+.alert-warning {
+  background-color: var(--color-warning-subtle);
+  border-color: var(--color-warning);
+  color: var(--color-orange-900);
+}
+
+.alert-destructive {
+  background-color: var(--color-destructive-subtle);
+  border-color: var(--color-destructive);
+  color: var(--color-red-800);
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: var(--spacing-unit-2) var(--spacing-unit-8);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-full);
+}
+
+.badge-primary {
+  background-color: var(--color-blue-100);
+  color: var(--color-blue-800);
+}
+
+.badge-success {
+  background-color: var(--color-green-100);
+  color: var(--color-green-800);
+}
+
+.badge-warning {
+  background-color: var(--color-orange-100);
+  color: var(--color-orange-900);
+}
+
+.badge-destructive {
+  background-color: var(--color-red-100);
+  color: var(--color-red-800);
+}
